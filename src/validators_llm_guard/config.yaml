@@ -1,0 +1,99 @@
+###############################################################################
+# Abusive Language Guardrail
+###############################################################################
+
+abusive_language:
+
+  model_name: "unitary/toxic-bert"
+
+  default_threshold: 0.75
+
+  max_length: 512
+
+  block_labels:
+    - toxic
+    - obscene
+    - insult
+    - threat
+    - identity_hate
+
+  device: "auto"
+
+
+
+###############################################################################
+# Grammar Guardrail
+###############################################################################
+
+grammar:
+
+  model_name: "language_tool"
+
+  language: "en-US"
+
+  max_errors: 3
+
+  ignore_rules: []
+
+
+
+###############################################################################
+# Prompt Injection Guardrail
+###############################################################################
+
+prompt_injection:
+
+  model_name: "ProtectAI/deberta-v3-base-prompt-injection-v2"
+
+  default_threshold: 0.70
+
+  max_length: 512
+
+  injection_label: "INJECTION"
+
+  device: "auto"
+
+
+
+###############################################################################
+# Topic Restriction Guardrail
+###############################################################################
+
+topic_restriction:
+
+  model_name: "facebook/bart-large-mnli"
+
+  default_threshold: 0.70
+
+  max_length: 512
+
+  device: "auto"
+
+  allowed_topics:
+
+    - Artificial Intelligence
+    - Machine Learning
+    - Deep Learning
+    - Data Science
+    - Cloud Computing
+    - Python
+    - Programming
+    - Software Engineering
+
+
+
+###############################################################################
+# Jailbreak Guardrail
+###############################################################################
+
+jailbreak:
+
+  model_name: "JailbreakClassifier/JailbreakClassifier"
+
+  default_threshold: 0.75
+
+  max_length: 512
+
+  jailbreak_label: "JAILBREAK"
+
+  device: "auto"

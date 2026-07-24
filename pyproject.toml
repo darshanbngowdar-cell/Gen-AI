@@ -1,0 +1,38 @@
+[tool.poetry]
+name = "validators-llm-guard"
+version = "0.1.0"
+description = "Modular LLM Guardrails using Hugging Face models"
+authors = ["Darshan B N <darshanbngowdar@email.com>"]
+readme = "README.md"
+packages = [{ include = "validators_llm_guard", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+
+torch = "^2.8.0"
+transformers = "^4.56.0"
+accelerate = "^1.10.0"
+
+sentencepiece = "^0.2.1"
+
+numpy = "^2.3.2"
+PyYAML = "^6.0.2"
+
+language-tool-python = "^2.9.4"
+
+detoxify = "^0.5.2"
+
+scipy = "^1.16.1"
+
+notebook = "^7.4.5"
+
+tqdm = "^4.67.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.1"
+black = "^25.1.0"
+isort = "^6.0.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

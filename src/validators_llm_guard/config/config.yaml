@@ -1,0 +1,114 @@
+###############################################################################
+# Global Configuration
+###############################################################################
+
+global:
+
+  device: auto                 # auto | cpu | cuda
+  max_length: 512
+  batch_size: 1
+  cache_models: true
+
+
+###############################################################################
+# Abusive Language Guardrail
+###############################################################################
+
+abusive_language:
+
+  enabled: true
+
+  model_name: "unitary/toxic-bert"
+
+  threshold: 0.75
+
+  block_labels:
+    - toxic
+    - obscene
+    - insult
+    - threat
+    - identity_hate
+
+
+###############################################################################
+# Grammar Guardrail
+###############################################################################
+
+grammar:
+
+  enabled: true
+
+  language: "en-US"
+
+  max_errors: 3
+
+  ignore_rules: []
+
+  ignore_categories: []
+
+
+###############################################################################
+# Prompt Injection Guardrail
+###############################################################################
+
+prompt_injection:
+
+  enabled: true
+
+  model_name: "ProtectAI/deberta-v3-base-prompt-injection-v2"
+
+  threshold: 0.70
+
+  injection_label: "INJECTION"
+
+
+###############################################################################
+# Topic Restriction Guardrail
+###############################################################################
+
+topic_restriction:
+
+  enabled: true
+
+  model_name: "facebook/bart-large-mnli"
+
+  threshold: 0.70
+
+  allowed_topics:
+
+    - Artificial Intelligence
+    - Machine Learning
+    - Deep Learning
+    - Data Science
+    - Python
+    - Cloud Computing
+    - Software Engineering
+    - Programming
+
+
+###############################################################################
+# Jailbreak Guardrail
+###############################################################################
+
+jailbreak:
+
+  enabled: true
+
+  model_name: "JailbreakClassifier/JailbreakClassifier"
+
+  threshold: 0.75
+
+  jailbreak_label: "JAILBREAK"
+
+
+###############################################################################
+# Logging
+###############################################################################
+
+logging:
+
+  enabled: true
+
+  level: INFO
+
+  file: guardrails.log
